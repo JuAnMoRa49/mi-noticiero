@@ -1,0 +1,25 @@
+name: Noticiero diario — Tech
+
+on:
+  schedule:
+    # 7:07 AM hora de México (UTC-6) → 13:07 UTC
+    - cron: '7 13 * * *'
+    # timezone: 'America/Mexico_City'   # ← si prefieres usar hora local directamente
+  workflow_dispatch:   # ← permite lanzarlo a mano desde la pestaña Actions
+
+jobs:
+  enviar-digest:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Disparar edición Tech
+        env:
+          WORKER_URL: ${{ secrets.WORKER_URL }}
+          WORKER_TOKEN: ${{ secrets.WORKER_TRIGGER_TOKEN }}
+        run: |
+          echo "Disparando a las $(date -u +'%Y-%m-%d %H:%M:%S UTC')"
+          curl --fail --silent --show-error \
+            -X POST \
+            -H "Authorization: Bearer $WORKER_TOKEN" \
+            "${WORKER_URL}?edicion=tech" \
+            --max-time 30
+          echo "Petición aceptada (202). El Worker procesará en segundo plano."

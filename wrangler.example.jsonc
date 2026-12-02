@@ -1,0 +1,22 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "mi-noticiero",
+	"main": "src/index.ts",
+	"compatibility_date": "2026-12-01",
+
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "noticiero-db",
+			"database_id": "<TU_DATABASE_ID>"
+		}
+	],
+
+	"ai": {
+		"binding": "AI"
+	},
+
+	"observability": {
+		"enabled": true
+	}
+}
